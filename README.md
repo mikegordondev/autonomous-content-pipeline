@@ -5,6 +5,7 @@
 [![Google Cloud](https://img.shields.io/badge/Cloud-Google_Workspace_&_TTS-4285F4?style=flat-square&logo=google-cloud)](https://cloud.google.com)
 [![Audio](https://img.shields.io/badge/Audio-EBU_R128_-14_LUFS-FF6F00?style=flat-square)](https://en.wikipedia.org/wiki/EBU_R_128)
 [![License](https://img.shields.io/badge/License-MIT-blue.style=flat-square)](LICENSE)
+[![CI Pipeline](https://github.com/mikegordondev/autonomous-content-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/mikegordondev/autonomous-content-pipeline/actions/workflows/ci.yml)
 
 An end-to-end, autonomous multi-agent content intelligence, scripting, and media synthesis pipeline designed for high-velocity social video production.
 
