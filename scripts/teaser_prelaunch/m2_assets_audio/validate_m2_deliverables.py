@@ -39,7 +39,10 @@ MUSIC_DIR_SKILL = PROJECT_ROOT / ".agents" / "skills" / "motion-studio" / "scrip
 if str(MUSIC_DIR_SKILL) not in sys.path:
     sys.path.insert(0, str(MUSIC_DIR_SKILL))
 
-import audiolib as A  # type: ignore  # noqa: E402
+try:
+    import audiolib as A  # type: ignore  # noqa: E402
+except ImportError:
+    A = None  # Optional local .agents/skills/motion-studio helper; unused in --self-test collection
 from src.audit.visual_slop_linter import VisualSlopLinter  # noqa: E402
 from tests.e2e_prelaunch_teaser import helpers as e2e_h  # noqa: E402
 
