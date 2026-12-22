@@ -17,3 +17,4 @@ scipy>=1.12.0
 playwright>=1.45.0
 PyYAML>=6.0.0
 requests>=2.31.0
+resvg-py>=0.1.0
