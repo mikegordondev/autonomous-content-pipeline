@@ -781,7 +781,74 @@ class CreativeDirectorAgent:
                 abs_fx = (target_dir / rel_val).resolve()
                 if abs_fx.is_file():
                     resolved_fx[fx_key] = str(abs_fx)
-        visual_manifest["fx_maps"] = resolved_fx
+
+        # Self-contained procedural fallback when optional .agents gen_visuals.py is absent
+        if fallback_procedural and (
+            not style_frame_path
+            or any(k not in resolved_fx for k in ("displacement_fluted", "diamond_glass", "liquid_lens"))
+        ):
+            import numpy as np
+            from PIL import Image
+
+            def _hex_rgb(h: str, default: tuple[int, int, int]) -> tuple[int, int, int]:
+                s = (h or "").lstrip("#")
+                if len(s) == 6:
+                    try:
+                        return (int(s[0:2], 16), int(s[2:4], 16), int(s[4:6], 16))
+                    except ValueError:
+                        return default
+                return default
+
+            assets_dir = target_dir / "assets"
+            vis_dir = assets_dir / "visuals"
+            fx_dir = assets_dir / "fx_maps"
+            vis_dir.mkdir(parents=True, exist_ok=True)
+            fx_dir.mkdir(parents=True, exist_ok=True)
+
+            if not style_frame_path:
+                w, h = (270, 480) if aspect_ratio == "9:16" else (480, 270)
+                c0 = np.array(_hex_rgb(paradigm.get("palette", {}).get("bg", "#0B0F19"), (11, 15, 25)), dtype=np.float32)
+                c1 = np.array(_hex_rgb(paradigm.get("palette", {}).get("accent", "#38BDF8"), (56, 189, 248)), dtype=np.float32)
+                yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+                grad = np.clip((yy / max(h - 1, 1)) * 0.65 + (xx / max(w - 1, 1)) * 0.35, 0.0, 1.0)[..., None]
+                img_arr = np.clip(c0 * (1.0 - 0.35 * grad) + c1 * (0.35 * grad), 0, 255).astype(np.uint8)
+                sf_path = vis_dir / f"style_frame_{slug}.png"
+                Image.fromarray(img_arr, mode="RGB").save(sf_path)
+                style_frame_path = str(sf_path.resolve())
+
+            sz = 128
+            yy, xx = np.mgrid[0:sz, 0:sz].astype(np.float32) / float(sz)
+            map_defs = (
+                ("displacement_fluted", "fluted_glass_path", "fluted_glass.png", 0.5 + 0.5 * np.sin(xx * 24.0 * np.pi)),
+                ("diamond_glass", "diamond_glass_path", "diamond_glass.png", 0.5 + 0.5 * np.sin((xx + yy) * 16.0 * np.pi) * np.sin((xx - yy) * 16.0 * np.pi)),
+                ("liquid_lens", "liquid_lens_path", "liquid_lens.png", np.clip(1.0 - np.hypot(xx - 0.5, yy - 0.5) * 1.8, 0.0, 1.0)),
+            )
+            for fx_key, rel_key, fname, field in map_defs:
+                if fx_key not in resolved_fx:
+                    fx_path = fx_dir / fname
+                    arr_u8 = np.clip(field * 255.0, 0, 255).astype(np.uint8)
+                    rgb = np.stack([arr_u8, arr_u8, np.full_like(arr_u8, 128)], axis=-1)
+                    Image.fromarray(rgb, mode="RGB").save(fx_path)
+                    resolved_fx[rel_key] = f"assets/fx_maps/{fname}"
+                    resolved_fx[fx_key] = str(fx_path.resolve())
+
+            visual_manifest.setdefault("project", f"style_frame_{slug}")
+            visual_manifest.setdefault("paradigm_id", paradigm_id)
+            visual_manifest.setdefault(
+                "assets",
+                {
+                    f"style_frame_{slug}": {
+                        "path": f"assets/visuals/style_frame_{slug}.png",
+                        "resolved_path": style_frame_path,
+                        "source": "procedural_fallback",
+                    }
+                },
+            )
+            visual_manifest["fx_maps"] = resolved_fx
+            visual_manifest_path = assets_dir / "visual-manifest.json"
+            visual_manifest_path.write_text(json.dumps(visual_manifest, indent=2), encoding="utf-8")
+        else:
+            visual_manifest["fx_maps"] = resolved_fx
 
         return {
             "paradigm_id": paradigm_id,
