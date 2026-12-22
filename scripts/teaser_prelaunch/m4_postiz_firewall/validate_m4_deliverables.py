@@ -703,6 +703,27 @@ foreach ($f in $files) {
 }
 $results | ConvertTo-Json -Compress
 """
+    import shutil
+
+    if not shutil.which("powershell.exe"):
+        tesseract_bin = shutil.which("tesseract")
+        if not tesseract_bin:
+            raise RuntimeError(
+                "Neither Windows WinRT OCR (powershell.exe) nor tesseract OCR is available on PATH."
+            )
+        results: List[Dict[str, str]] = []
+        for f in sorted(frames_dir.glob("*.png")):
+            tp = subprocess.run(
+                [tesseract_bin, str(f), "stdout", "--psm", "6"],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=30,
+            )
+            results.append({"frame": f.name, "text": (tp.stdout or "").strip()})
+        return results
+
     env = os.environ.copy()
     env["CIRRUS_OCR_FRAMES_DIR"] = str(frames_dir)
     proc = subprocess.run(
