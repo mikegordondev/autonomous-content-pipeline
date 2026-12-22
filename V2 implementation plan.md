@@ -1,7 +1,7 @@
 # Content Pipeline Integration Plan: Chameleon Motion Studio, Automated Envato Elements Downloader, Headless AE/MOGRT Injector & Multi-API Asset Router
 
 ## Goal Description
-Formally integrate the upgraded **`motion-studio`** capabilities, a **Browser-Automated Envato Elements Downloader**, a **Headless Adobe After Effects (`aerender.exe`) & `.mogrt` Introspection/Injection Bridge**, a **Parametric Speed-Ramp & Mask Transition Engine**, and **4 Headless Free REST API Suites** into the [**`Content pipeline`**](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/README.md) project (`c:\Users\mike1\Documents\Antigravity\Skills\Content pipeline`).
+Formally integrate the upgraded **`motion-studio`** capabilities, a **Browser-Automated Envato Elements Downloader**, a **Headless Adobe After Effects (`aerender.exe`) & `.mogrt` Introspection/Injection Bridge**, a **Parametric Speed-Ramp & Mask Transition Engine**, and **4 Headless Free REST API Suites** into the [**`Content pipeline`**](README.md) project (`.`).
 
 This plan is designed to be **100% portable**: every file path, class interface, ExtendScript (`.jsx`) template, and verification command references the exact architecture of `Content pipeline` so you can either execute it directly or carry it straight into a `Content pipeline` workspace session.
 
@@ -61,7 +61,7 @@ flowchart TD
 > 4. **4 Free Headless REST API Suites (`Q4`)**:
 >    - Integrates **(1) Iconify + SVGL APIs** (keyless vector app icons & official brand logos rasterized to PNG/SVG for notification templates), **(2) PolyHaven API** (keyless CC0 3D `.glb` models, PBR textures, HDRIs), **(3) Freesound + Openverse Audio APIs** (foley, UI chimes, whooshes, risers), and **(4) Unified Unsplash + Pexels + Pixabay Router** (4K B-roll & editorial textures).
 > 5. **8-Paradigm Chameleon Style Matrix & Beat-Level Creative Director Router (`Q5`)**:
->    - Upgrades `Content pipeline`'s [`AGENTS.md`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/rules/AGENTS.md) Section 6B from "Dark Obsidian Only" to the **8-Paradigm Chameleon Style Matrix (`P1`–`P8`)** (retaining Forensic Obsidian as `P4/Telemetry`) with beat-by-beat Creative Director routing.
+>    - Upgrades `Content pipeline`'s [`AGENTS.md`](.agents/rules/AGENTS.md) Section 6B from "Dark Obsidian Only" to the **8-Paradigm Chameleon Style Matrix (`P1`–`P8`)** (retaining Forensic Obsidian as `P4/Telemetry`) with beat-by-beat Creative Director routing.
 
 ---
 
@@ -71,7 +71,7 @@ flowchart TD
 
 Synchronize the upgraded `motion-studio` skill into `Content pipeline/.agents/skills/motion-studio/` and update the workspace rules and Phase 3 skill instructions.
 
-#### [MODIFY] [AGENTS.md](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/rules/AGENTS.md)
+#### [MODIFY] [AGENTS.md](.agents/rules/AGENTS.md)
 - Replace the rigid Section 6B ("Forensic Utility / Investigative Telemetry Only") with the **8-Paradigm Chameleon Style Matrix (`P1`–`P8`)** and **Hybrid Tiered Beat Routing Rules**:
   - `P1`: Tactile Mixed-Media Collage & Paper Stop-Motion
   - `P2`: Kinetic Swiss Brutalism & High-Contrast Acid Grid
@@ -85,10 +85,10 @@ Synchronize the upgraded `motion-studio` skill into `Content pipeline/.agents/sk
   1. **Envato Elements Candidate Lookbook Gate** (before downloading large `.zip`/`.mogrt` packs).
   2. **Pre-Render Storyboard + AE Slot Mapping Gate** (showing keyframe contact sheet + populated `.aep`/`.mogrt` text/logo/clip assignments before final encoding).
 
-#### [NEW] `c:\Users\mike1\Documents\Antigravity\Skills\Content pipeline\.agents\skills\motion-studio\`
-- Copy the complete upgraded `motion-studio` skill directory from [`c:\Users\mike1\Documents\Antigravity\Skills\motion-studio\`](file:///c:/Users/mike1/Documents/Antigravity/Skills/motion-studio/SKILL.md) (including `SKILL.md`, `references/art-direction.md`, `references/motion-camera-transitions.md`, `references/design-principles.md`, `references/nano-banana-visuals.md`, `scripts/visuals/gen_visuals.py`, and `scripts/qa/design_audit.py`) into `Content pipeline/.agents/skills/motion-studio/`.
+#### [NEW] `.agents\skills\motion-studio\`
+- Copy the upgraded `motion-studio` skill directory (including `SKILL.md`, `references/art-direction.md`, `references/motion-camera-transitions.md`, `references/design-principles.md`, `references/nano-banana-visuals.md`, `scripts/visuals/gen_visuals.py`, and `scripts/qa/design_audit.py`) into `.agents/skills/motion-studio/`.
 
-#### [MODIFY] [visual-asset-matcher/SKILL.md](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/visual-asset-matcher/SKILL.md) & [media-assembly-orchestrator/SKILL.md](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/media-assembly-orchestrator/SKILL.md)
+#### [MODIFY] [visual-asset-matcher/SKILL.md](.agents/skills/visual-asset-matcher/SKILL.md) & [media-assembly-orchestrator/SKILL.md](.agents/skills/media-assembly-orchestrator/SKILL.md)
 - Update `visual-asset-matcher` to document the 4 Free REST API suites (`Iconify + SVGL`, `PolyHaven`, `Freesound + Openverse`, `Unsplash + Pexels + Pixabay`) and the Playwright Envato Elements Lookbook flow.
 - Update `media-assembly-orchestrator` to document the Creative Director beat router across Tier 1 (`aerender.exe` `.aep`/`.mogrt` injection), Tier 2 (Parametric Speed-Ramp & Mask Transitions), and Tier 3 (Chameleon HyperFrames + Nano Banana).
 
@@ -96,9 +96,9 @@ Synchronize the upgraded `motion-studio` skill into `Content pipeline/.agents/sk
 
 ### Component 2: Browser-Automated Envato Elements Downloader (`Lookbook Approval -> Auto-License & Unpack`)
 
-Upgrade [`envato_elements_manager.py`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/src/production/envato_elements_manager.py) and add the Playwright browser automation module.
+Upgrade [`envato_elements_manager.py`](src/production/envato_elements_manager.py) and add the Playwright browser automation module.
 
-#### [NEW] `c:\Users\mike1\Documents\Antigravity\Skills\Content pipeline\src\production\envato_playwright_downloader.py`
+#### [NEW] `src\production\envato_playwright_downloader.py`
 - **Authentication & Session Persistence**:
   - Uses a persistent Chromium user data directory (`data/browser_profile/envato_elements`) or attaches to an existing Chrome session via `--cdp-url` so you only log into `elements.envato.com` once.
 - **Stage 1: Candidate Discovery & Lightweight Preview Scrape (`scrape_elements_candidates`)**:
@@ -164,7 +164,7 @@ Upgrade [`envato_elements_manager.py`](file:///c:/Users/mike1/Documents/Antigrav
 
 Leverage your local installation at `C:\Program Files\Adobe\Adobe After Effects 2026\Support Files\aerender.exe` and `AfterFX.com` to inspect `.aep` / `.mogrt` packs once on download and dynamically render customized overlays/transitions per beat.
 
-#### [NEW] `c:\Users\mike1\Documents\Antigravity\Skills\Content pipeline\src\production\ae_template_bridge.py`
+#### [NEW] `src\production\ae_template_bridge.py`
 - **Binary Paths & Configuration**:
   - Default `AERENDER_PATH = r"C:\Program Files\Adobe\Adobe After Effects 2026\Support Files\aerender.exe"`
   - Default `AFTERFX_COM_PATH = r"C:\Program Files\Adobe\Adobe After Effects 2026\Support Files\AfterFX.com"`
@@ -211,7 +211,7 @@ Leverage your local installation at `C:\Program Files\Adobe\Adobe After Effects 
 
 Create a unified, zero-cost REST API client for icons/logos, 3D/textures, foley/UI chimes, and 4K B-roll/photos.
 
-#### [NEW] `c:\Users\mike1\Documents\Antigravity\Skills\Content pipeline\src\production\multi_source_asset_router.py`
+#### [NEW] `src\production\multi_source_asset_router.py`
 - **1. Iconify (`api.iconify.design`) & SVGL (`api.svgl.app`) Brand/UI Icon Fetcher (Keyless)**:
   - `fetch_vector_logo_or_icon(query: str, output_png: Path, size: int = 512) -> Optional[Path]`:
     - Queries `https://api.svgl.app?search=<query>` for official full-color brand SVG logos (e.g., `WhatsApp`, `Apple`, `Instagram`, `Gmail`, `Stripe`, `YouTube`, `Google`) and falls back to `https://api.iconify.design/search?query=<query>` (200,000+ UI icons across `logos:`, `mdi:`, `lucide:`, `solar:`).
@@ -228,7 +228,7 @@ Create a unified, zero-cost REST API client for icons/logos, 3D/textures, foley/
 - **5. Universal Envato Elements Fallback (`resolve_with_envato_fallback`)**:
   - Whenever primary sources (`Unsplash`, `Pexels`, `Pixabay`, `SVGL/Iconify`, `PolyHaven`, `Freesound/Openverse`, or `Nano Banana`) return no match or score below the `0.78` quality threshold, `resolve_with_envato_fallback()` automatically triggers `EnvatoPlaywrightDownloader.scrape_candidates()` for the corresponding Envato category (`stock_video`, `stock_photos`, `vectors_graphics`, `3d_assets`, `sfx`, or `video-templates`) so you still get a solid `50–80%+` fallback candidate in the Lookbook gate.
 
-#### [MODIFY] [.env.example](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.env.example)
+#### [MODIFY] [.env.example](.env.example)
 - Add optional environment variable entries for `UNSPLASH_ACCESS_KEY`, `FREESOUND_API_KEY`, `PIXABAY_API_KEY`, `PEXELS_API_KEY`, and `AERENDER_PATH` (while noting that `SVGL`, `Iconify`, `PolyHaven`, and `Openverse` work out-of-the-box with zero API keys).
 
 ---
@@ -237,14 +237,14 @@ Create a unified, zero-cost REST API client for icons/logos, 3D/textures, foley/
 
 Connect Phase 2 Skeletal Scripts to our 3-Tier execution engines and upgrade the Pre-Render Storyboard gate.
 
-#### [NEW] `c:\Users\mike1\Documents\Antigravity\Skills\Content pipeline\src\production\speed_ramp_and_transitions.py`
+#### [NEW] `src\production\speed_ramp_and_transitions.py`
 - **`apply_bezier_speed_ramp(clip_path, output_path, ramp_in_sec, ramp_out_sec, peak_speed=6.0, add_motion_blur=True, add_whoosh_sfx=True)`**:
   -Splits the clip into 3 continuous segments (`normal_pre` $\to$ `accelerated_ramp` with cubic time-remapping `setpts` + `tblend=all_mode=average` directional frame-blended motion blur $\to$ `normal_post` landing on the focal reveal) and muxes a synchronized low-end aerodynamic whoosh peaking at the ramp midpoint. Ideal for real-estate walk-throughs, drone establishing shots, and product B-roll cutaways.
 - **`apply_mask_transition(clip_a_path, clip_b_path, output_path, transition_type="luma_matte", matte_or_aep_path=None, duration_sec=0.85)`**:
   - Supports **Mode A (FFmpeg Luma/Alpha Matte Wipe)**: Uses any Envato `.mp4`/`.mov` luma matte or procedural vertical/diagonal column wipe (`alphamerge` + `overlay`) to reveal `clip_b` inside the moving mask over `clip_a`.
   - Supports **Mode B (Headless AE Multi-Layer Mask Transition)**: Calls `AETemplateBridge.render_customized_template()` with `footage_replacements={"Shot_01": clip_a_path, "Shot_02": clip_b_path}` when using an Envato `.aep` mask transition template with built-in lens distortion and camera shake.
 
-#### [NEW] `c:\Users\mike1\Documents\Antigravity\Skills\Content pipeline\src\production\creative_director.py`
+#### [NEW] `src\production\creative_director.py`
 - **`CreativeDirectorAgent`**:
   - **`select_paradigm_for_script(script_payload)`**: Chooses the primary visual paradigm (`P1`–`P8`) based on niche, angle, and emotional tone, and locks a Nano Banana `style_frame` palette.
   - **`plan_beat_execution(segments)`**: Analyses each beat/segment in the Phase 2 shot list and assigns a rich `creative_spec` per segment:
@@ -252,7 +252,7 @@ Connect Phase 2 Skeletal Scripts to our 3-Tier execution engines and upgrade the
     - **Dramatic Clip Bridges & Real Estate / B-Roll Reveals** $\to$ Assigns **`TIER_2_SPEEDRAMP_OR_MASK`** (`apply_bezier_speed_ramp` or `apply_mask_transition`).
     - **Technical Mechanisms, Cost Comparisons, & Schematics** $\to$ Assigns **`TIER_3_HYPERFRAMES_CHAMELEON`** (`motion-studio` with `P1`–`P8` paradigm + Nano Banana assets + 6 Camera/Optical engines).
 
-#### [MODIFY] [pre_render_checkpoint.py](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/src/production/pre_render_checkpoint.py), [storyboard_generator.py](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/src/production/storyboard_generator.py), [engine.py](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/src/production/engine.py), & [mcp_server.py](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/src/mcp_server.py)
+#### [MODIFY] [pre_render_checkpoint.py](src/production/pre_render_checkpoint.py), [storyboard_generator.py](src/production/storyboard_generator.py), [engine.py](src/production/engine.py), & [mcp_server.py](src/mcp_server.py)
 - **`storyboard_generator.py` & `pre_render_checkpoint.py`**:
   - Add an **AE/MOGRT Slot Mapping & Visual Paradigm Inspector Table** to `storyboard.html` and `storyboard_summary.md` showing:
     - Selected Paradigm (`P1`–`P8`) & Nano Banana Style Frame preview
@@ -273,10 +273,10 @@ Connect Phase 2 Skeletal Scripts to our 3-Tier execution engines and upgrade the
 ## Verification Plan
 
 ### Automated Tests
-All new modules will be verified using `pytest` inside `c:\Users\mike1\Documents\Antigravity\Skills\Content pipeline`:
+All new modules will be verified using `pytest` inside `.`:
 ```powershell
 # 1. Run unit & integration tests for the new Creative Director, Multi-Source API Router, Speed-Ramp Engine, and AE Bridge
-cd "c:\Users\mike1\Documents\Antigravity\Skills\Content pipeline"
+cd "."
 .\.venv\Scripts\python.exe -m pytest tests/ -v
 ```
 Specifically, we will add `tests/test_creative_director_and_bridges.py` covering:

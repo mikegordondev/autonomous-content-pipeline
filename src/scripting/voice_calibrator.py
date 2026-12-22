@@ -32,6 +32,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 CONTEXT_DIR = PROJECT_ROOT / "docs" / "cirrus_cloud_lab_context"
+CONSOLIDATED_CONTEXT_DIR = PROJECT_ROOT / "data" / "campaigns" / "cirrus_cloud_lab" / "brand_context"
 PROFILE_PATH = CONTEXT_DIR / "voice_profile.json"
 LOG_MD_PATH = CONTEXT_DIR / "06_voice_calibration_log.md"
 
@@ -64,8 +65,11 @@ def load_voice_profile(profile_path: Path = PROFILE_PATH) -> Dict[str, Any]:
 
 
 def save_voice_profile(profile: Dict[str, Any], profile_path: Path = PROFILE_PATH) -> None:
+    payload = json.dumps(profile, indent=2, ensure_ascii=False) + "\n"
     profile_path.parent.mkdir(parents=True, exist_ok=True)
-    profile_path.write_text(json.dumps(profile, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    profile_path.write_text(payload, encoding="utf-8")
+    if CONSOLIDATED_CONTEXT_DIR.exists() and profile_path == PROFILE_PATH:
+        (CONSOLIDATED_CONTEXT_DIR / "voice_profile.json").write_text(payload, encoding="utf-8")
 
 
 def render_calibration_markdown(profile: Dict[str, Any], out_path: Path = LOG_MD_PATH) -> str:
@@ -150,6 +154,8 @@ def render_calibration_markdown(profile: Dict[str, Any], out_path: Path = LOG_MD
     content = "\n".join(lines).strip() + "\n"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(content, encoding="utf-8")
+    if CONSOLIDATED_CONTEXT_DIR.exists() and out_path == LOG_MD_PATH:
+        (CONSOLIDATED_CONTEXT_DIR / "06_voice_calibration_log.md").write_text(content, encoding="utf-8")
     return content
 
 

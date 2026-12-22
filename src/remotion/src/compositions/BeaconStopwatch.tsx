@@ -100,7 +100,7 @@ export const BeaconStopwatch: React.FC = () => {
                 fontWeight: 700,
               }}
             >
-              BEACON 5K NIGHT RUN
+              APEX 5K NIGHT RUN
             </div>
           </div>
 

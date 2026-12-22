@@ -54,8 +54,8 @@ VOICE_PROFILE_PATH = WORKSPACE_ROOT / "docs" / "cirrus_cloud_lab_context" / "voi
 TEASER_SCRIPTS_ROOT = WORKSPACE_ROOT / "scripts" / "teaser_prelaunch"
 E2E_SUITE_ROOT = Path(__file__).resolve().parent
 
-FFMPEG_BIN = shutil.which("ffmpeg") or r"C:\Users\mike1\.local\bin\ffmpeg.EXE"
-FFPROBE_BIN = shutil.which("ffprobe") or r"C:\Users\mike1\.local\bin\ffprobe.EXE"
+FFMPEG_BIN = shutil.which("ffmpeg") or os.path.expandvars(r"%USERPROFILE%\.local\bin\ffmpeg.EXE")
+FFPROBE_BIN = shutil.which("ffprobe") or os.path.expandvars(r"%USERPROFILE%\.local\bin\ffprobe.EXE")
 
 # ---------------------------------------------------------------------------
 # R5 Zero-Tolerance Brand Identity Firewall (Runtime Codepoint Construction)

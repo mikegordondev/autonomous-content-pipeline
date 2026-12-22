@@ -8,7 +8,7 @@ sys.dont_write_bytecode = True
 """
 Milestone 2 Deliverable 4a (F8): Local CUDA ACE-Step 1.5 Two-Process Rising-Anticipation Score Runner.
 
-Executes two isolated subprocesses on C:/Users/mike1/motion-studio-tools/ACE-Step-1.5:
+Executes two isolated subprocesses on ~/motion-studio-tools/ACE-Step-1.5:
   1. --stage latents : Generates 5Hz semantic audio codes + DiT latents (use_cot_caption=False,
                        use_cot_metas=False, use_cot_language=False, thinking=True, bpm=120,
                        keyscale="D minor", duration=28.0, instrumental=True, ACESTEP_SAVE_MEMORY=1),
@@ -41,7 +41,7 @@ OUT_ROOT = (
 DIR_AUDIO = OUT_ROOT / "04_audio"
 DIR_TAKES = DIR_AUDIO / "acestep_takes"
 
-ACE_ROOT = Path(r"C:\Users\mike1\motion-studio-tools\ACE-Step-1.5")
+ACE_ROOT = Path(os.environ.get("ACE_STEP_ROOT", str(Path.home() / "motion-studio-tools" / "ACE-Step-1.5")))
 ACE_PYTHON = ACE_ROOT / ".venv" / "Scripts" / "python.exe"
 
 CAPTION = (

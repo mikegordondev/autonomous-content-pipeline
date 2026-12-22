@@ -1,8 +1,8 @@
-# PULSE MEDIA — Motion & Style Reference Catalog
+# CIRRUS CLOUD LAB — Motion & Style Reference Catalog
 
-Interactive HTML Lookbook: [`docs/style_reference_lookbook.html`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/docs/style_reference_lookbook.html)
-Reusable Z-Space & 3D Hero Library: [`.agents/skills/motion-carousels/shared/z-space-kit.js`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/motion-carousels/shared/z-space-kit.js)
-Project-Local Envato Elements Folder: [`data/assets/envato_elements/`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/data/assets/envato_elements/README.md)
+Interactive HTML Lookbook: [`docs/style_reference_lookbook.html`](docs/style_reference_lookbook.html)
+Reusable Z-Space & 3D Hero Library: [`.agents/skills/motion-carousels/shared/z-space-kit.js`](.agents/skills/motion-carousels/shared/z-space-kit.js)
+Project-Local Envato Elements Folder: [`data/assets/envato_elements/`](data/assets/envato_elements/README.md)
 
 ---
 
@@ -18,7 +18,7 @@ Project-Local Envato Elements Folder: [`data/assets/envato_elements/`](file:///c
 
 ## 2. Live Envato Motion Graphics Video Template References (`13` Templates Cached)
 
-All video template previews below were queried live via the Envato Discovery API (`site=videohive.net`) and are embedded as interactive `<video>` players inside [`docs/style_reference_lookbook.html`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/docs/style_reference_lookbook.html) with 1-click **Envato Elements** deep-links:
+All video template previews below were queried live via the Envato Discovery API (`site=videohive.net`) and are embedded as interactive `<video>` players inside [`docs/style_reference_lookbook.html`](docs/style_reference_lookbook.html) with 1-click **Envato Elements** deep-links:
 
 ### Logo Stings & Brand Reveals (`logo_stings`)
 - **Pipeline Application:** Outro brand signatures, 0.0s–1.2s authority stamps, and 3D emblem lighting choreography.

@@ -5,6 +5,7 @@ Extracts real keyframes, detects all dialect/phonetic candidate tokens,
 and generates the complete interactive Storyboard Review UI with Transcript Inspector.
 """
 
+import os
 import sys
 import json
 import shutil
@@ -145,9 +146,10 @@ def main():
     print(f"  Contact Sheet:     {manifest['contact_sheet']}")
     print(f"  Markdown Summary:  {manifest['markdown_summary']}")
 
-    # 4. Copy to Brain Artifacts for instant viewing
-    artifacts_dir = Path(r"C:\Users\mike1\.gemini\antigravity\brain\b91638ce-de5a-4ddb-8699-ce4f101996d5")
-    if artifacts_dir.exists():
+    # 4. Optional artifact mirror if ARTIFACTS_DIR is provided
+    artifacts_env = os.environ.get("ARTIFACTS_DIR")
+    artifacts_dir = Path(artifacts_env) if artifacts_env else None
+    if artifacts_dir and artifacts_dir.exists():
         html_src = Path(manifest["html_gallery"])
         cs_src = Path(manifest["contact_sheet"])
         if html_src.exists():

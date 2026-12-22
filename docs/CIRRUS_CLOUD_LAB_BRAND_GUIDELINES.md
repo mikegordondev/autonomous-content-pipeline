@@ -12,7 +12,7 @@
 ### 1.1 Brand Identity & Mission
 **Cirrus Cloud Lab** is an elite software engineering and cloud architecture studio specializing in high-performance production systems, structured Gemini and Claude agent workflows, and full-stack software R&D.
 
-Founded by 31-year-old Trinidadian CTO and cloud architect **Michael Gordon**, Cirrus Cloud Lab bridges cutting-edge artificial intelligence with deterministic engineering guardrails.
+Founded by cloud architect and applied AI engineer **Michael Gordon**, Cirrus Cloud Lab bridges cutting-edge artificial intelligence with deterministic engineering guardrails.
 
 ### 1.2 Core Mandates & Slogans
 - **Primary Slogan**: *Production Cloud. Engineered Clean.*

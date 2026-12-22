@@ -489,7 +489,7 @@ class AudioGenerationBridge:
     ) -> Dict[str, Any]:
         """
         Executes real two-stage ACE-Step 1.5 inference (DiT+LM -> latents -> VAE decode)
-        inside `C:\\Users\\mike1\\motion-studio-tools\\ACE-Step-1.5` using its `.venv` Python.
+        inside `~/motion-studio-tools/ACE-Step-1.5` using its `.venv` Python.
         Supports `lyrics_structure` structural arrangement tags while remaining purely instrumental.
         """
         if not self.acestep_info.get("available"):
@@ -508,6 +508,7 @@ class AudioGenerationBridge:
             "caption": caption,
             "lyrics": lyrics_structure or self.ARCHETYPE_AUDIO_DEFAULTS["A1"]["lyrics_structure"],
             "instrumental": True,
+            "use_cot_caption": False,
             "language": "en",
             "bpm": int(bpm),
             "timesignature": "4",

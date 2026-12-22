@@ -93,7 +93,7 @@ def redact_r5(text: str) -> str:
 def get_clean_adc_token() -> str:
     gcloud_bin = (
         shutil.which("gcloud.cmd")
-        or r"C:\Users\mike1\AppData\Local\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd"
+        or os.path.expandvars(r"%LOCALAPPDATA%\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd")
     )
     clean_env = {k: v for k, v in os.environ.items() if k != "GOOGLE_APPLICATION_CREDENTIALS"}
     clean_env["PYTHONDONTWRITEBYTECODE"] = "1"

@@ -52,7 +52,7 @@ QA_DIR = DIR_06 / "qa_reports"
 
 AV_CHECK_PY = PROJECT_ROOT / ".agents" / "skills" / "motion-studio" / "scripts" / "qa" / "av_check.py"
 DESIGN_AUDIT_PY = PROJECT_ROOT / ".agents" / "skills" / "motion-studio" / "scripts" / "qa" / "design_audit.py"
-COOK_SIDE_BY_SIDE_MJS = Path(r"C:\Users\mike1\.gemini\config\skills\cook\scripts\side-by-side.mjs")
+COOK_SIDE_BY_SIDE_MJS = Path(os.environ.get("COOK_SIDE_BY_SIDE_MJS", "tools/cook/side-by-side.mjs"))
 
 FFMPEG_BIN = shutil.which("ffmpeg") or "ffmpeg"
 FFPROBE_BIN = shutil.which("ffprobe") or "ffprobe"

@@ -1,7 +1,7 @@
 # Content Pipeline: Comprehensive Architectural & Operational Overview
 
 > **Single Source of Truth:** High-level system architecture, multi-agent lifecycle, skills inventory, creative guidelines, and technical operations for the autonomous Content Pipeline (Content OS).  
-> **Workspace Root:** [`c:\Users\mike1\Documents\Antigravity\Skills\Content pipeline`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/)  
+> **Workspace Root:** [`.`]()  
 > **Version:** 2.5 (Multi-Agent, Hybrid Rendering, Headless AE, Studio Audio, & Anti-Slop Governance)
 
 ---
@@ -98,7 +98,7 @@ flowchart TD
 
 ### Phase 1: Social Listening, Quant Analytics & Workspace Sync
 * **Ingestion (`social-listening-ingestion`):** Queries YouTube channel `uploads` playlists (conserving API quota vs. standard searches), downloads timestamped transcripts via `youtube-transcript-api` (zero quota cost), and filters comment threads.
-* **Deterministic Quant (`social-listening-quant`):** Executes mathematical calculations via [`src/analytics/`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/src/analytics/):
+* **Deterministic Quant (`social-listening-quant`):** Executes mathematical calculations via [`src/analytics/`](src/analytics/):
   $$\text{Outlier Score} = \frac{V_{\text{video}}}{V_{\text{avg\_last\_10\_videos}}}$$
   $$\text{Like-to-View (LTV)} = \left(\frac{\text{Likes}}{\text{Views}}\right) \times 100\% \quad (\ge 4.0\% \text{ benchmark})$$
   $$\text{Comment-to-View (CTV)} = \left(\frac{\text{Comments}}{\text{Views}}\right) \times 100\% \quad (\ge 0.2\% \text{ benchmark})$$
@@ -152,7 +152,7 @@ flowchart TD
 
 ## 4. The 8 Content Archetypes (`A1`–`A8`) & Dynamic Compositions (`C1`–`C5`)
 
-Every script beat and video composition routes to one of 8 specialized visual archetypes (detailed in [`docs/CREATIVE_MOAT_AND_ARCHETYPES.md`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/docs/CREATIVE_MOAT_AND_ARCHETYPES.md)):
+Every script beat and video composition routes to one of 8 specialized visual archetypes (detailed in [`docs/CREATIVE_MOAT_AND_ARCHETYPES.md`](docs/CREATIVE_MOAT_AND_ARCHETYPES.md)):
 
 | Archetype Code | Name | Visual Style & Best Use Case | Captioning Standard |
 | :--- | :--- | :--- | :--- |
@@ -177,7 +177,7 @@ To avoid repetitive layouts across scenes, videos must rotate across 3 to 5 spat
 
 ## 5. The Hard Anti-Slop Ban List & Visual Slop Linter
 
-To guarantee broadcast distinction and ban generic "AI slop", the [`VisualSlopLinter`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/src/audit/visual_slop_linter.py) enforces zero tolerance on these banned patterns:
+To guarantee broadcast distinction and ban generic "AI slop", the [`VisualSlopLinter`](src/audit/visual_slop_linter.py) enforces zero tolerance on these banned patterns:
 
 ```
 [BANNED PATTERNS]
@@ -197,7 +197,7 @@ To guarantee broadcast distinction and ban generic "AI slop", the [`VisualSlopLi
 
 ## 6. Complete Skills Inventory & Reference Manual (30 Skills)
 
-The workspace hosts **30 specialized agent skills** located in [`.agents/skills/`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/).
+The workspace hosts **30 specialized agent skills** located in [`.agents/skills/`](.agents/skills/).
 
 ```mermaid
 mindmap
@@ -243,22 +243,22 @@ mindmap
 ### Category A: Core Pipeline Orchestration & End-to-End Control
 
 #### 1. `content-pipeline-master`
-* **Path:** [`.agents/skills/content-pipeline-master/SKILL.md`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/content-pipeline-master/SKILL.md)
+* **Path:** [`.agents/skills/content-pipeline-master/SKILL.md`](.agents/skills/content-pipeline-master/SKILL.md)
 * **Role:** Master conductor of the complete workflow. Directs transitions between Social Listening (Phase 1), Strategy & Scripting (Phase 2), and Media Assembly (Phase 3).
 * **Key Operations:** Evaluates phase completion triggers, passes context between sub-agents, and guarantees pipeline state integrity.
 
 #### 2. `campaign-manager`
-* **Path:** [`.agents/skills/campaign-manager/SKILL.md`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/campaign-manager/SKILL.md)
+* **Path:** [`.agents/skills/campaign-manager/SKILL.md`](.agents/skills/campaign-manager/SKILL.md)
 * **Role:** Architect of multi-video content campaigns. Synthesizes qualitative insights into conversion offers, lead funnels, and sprint calendars.
 * **Key Operations:** Enforces Chris Do's 9-1-1 Give:Ask:Show portfolio balance, defines lead magnets, and generates master campaign strategy documents.
 
 #### 3. `field-coordinator`
-* **Path:** [`.agents/skills/field-coordinator/SKILL.md`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/field-coordinator/SKILL.md)
+* **Path:** [`.agents/skills/field-coordinator/SKILL.md`](.agents/skills/field-coordinator/SKILL.md)
 * **Role:** On-location production strategist and shoot scheduler ("The Field Producer").
 * **Key Operations:** Batches live A-roll capture by lighting and props into a time-boxed 120-minute shoot, triages B-roll assets (On-Set vs. Screen-Capture vs. Stock), generates dual-mode creator coaching cards (Teleprompter + Interview questions), and maintains a living post-shoot knowledge base.
 
 #### 4. `full-output-enforcement`
-* **Path:** [`.agents/skills/full-output-enforcement/SKILL.md`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/full-output-enforcement/SKILL.md)
+* **Path:** [`.agents/skills/full-output-enforcement/SKILL.md`](.agents/skills/full-output-enforcement/SKILL.md)
 * **Role:** Code completeness and anti-truncation governance.
 * **Key Operations:** Overrides default LLM truncation behaviors, bans placeholder ellipses (`// ... rest of code`), and handles multi-part token limit code assembly.
 
@@ -267,27 +267,27 @@ mindmap
 ### Category B: Phase 1 — Social Listening & Intelligence Skills
 
 #### 5. `social-listening-orchestrator`
-* **Path:** [`.agents/skills/social-listening-orchestrator/SKILL.md`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/social-listening-orchestrator/SKILL.md)
+* **Path:** [`.agents/skills/social-listening-orchestrator/SKILL.md`](.agents/skills/social-listening-orchestrator/SKILL.md)
 * **Role:** Multi-agent coordinator for Phase 1 social listening.
 * **Key Operations:** Manages execution between Ingestion (Agent A), Quant (Agent B), and Strategist (Agent C), compiling outputs into client-facing deliverables.
 
 #### 6. `social-listening-ingestion`
-* **Path:** [`.agents/skills/social-listening-ingestion/SKILL.md`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/social-listening-ingestion/SKILL.md)
+* **Path:** [`.agents/skills/social-listening-ingestion/SKILL.md`](.agents/skills/social-listening-ingestion/SKILL.md)
 * **Role:** Data extraction specialist ("The Eyes").
 * **Key Operations:** Pulls YouTube metadata, extracts 0–7s hook transcripts via `youtube-transcript-api`, and scrapes audience comments with quota-efficient methods.
 
 #### 7. `social-listening-quant`
-* **Path:** [`.agents/skills/social-listening-quant/SKILL.md`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/social-listening-quant/SKILL.md)
+* **Path:** [`.agents/skills/social-listening-quant/SKILL.md`](.agents/skills/social-listening-quant/SKILL.md)
 * **Role:** Mathematical analyst ("The Calculator").
 * **Key Operations:** Executes deterministic statistical calculations for video Outlier scores, Like-to-View (LTV %), Comment-to-View (CTV %), and 7-day velocity acceleration.
 
 #### 8. `social-listening-strategist`
-* **Path:** [`.agents/skills/social-listening-strategist/SKILL.md`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/social-listening-strategist/SKILL.md)
+* **Path:** [`.agents/skills/social-listening-strategist/SKILL.md`](.agents/skills/social-listening-strategist/SKILL.md)
 * **Role:** Qualitative intelligence strategist ("The Brain").
 * **Key Operations:** Deconstructs opening hook frameworks, isolates friction and objections from comment clusters, and identifies unmet competitor content gaps.
 
 #### 9. `google-workspace-sync`
-* **Path:** [`.agents/skills/google-workspace-sync/SKILL.md`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/google-workspace-sync/SKILL.md)
+* **Path:** [`.agents/skills/google-workspace-sync/SKILL.md`](.agents/skills/google-workspace-sync/SKILL.md)
 * **Role:** Google Cloud Workspace bridge.
 * **Key Operations:** Appends analyzed metrics to the Google Sheets Content Tracker and exports formatted Markdown briefs directly into Google Drive Google Docs (with offline CSV/MD fallback).
 
@@ -296,12 +296,12 @@ mindmap
 ### Category C: Phase 2 — Strategy & Scriptwriting Skills
 
 #### 10. `triple-hook-angle-matrix`
-* **Path:** [`.agents/skills/triple-hook-angle-matrix/SKILL.md`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/triple-hook-angle-matrix/SKILL.md)
+* **Path:** [`.agents/skills/triple-hook-angle-matrix/SKILL.md`](.agents/skills/triple-hook-angle-matrix/SKILL.md)
 * **Role:** Multi-sensory hook generator and angle router.
 * **Key Operations:** Constructs synchronized 3-layer hooks (Verbal 0–3.5s, Written 0–5s, Visual 0–2s) and selects the narrative format (Talking Head, Visual Essay, Tutorial, Case Study).
 
 #### 11. `brand-voice-scriptwriter`
-* **Path:** [`.agents/skills/brand-voice-scriptwriter/SKILL.md`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/brand-voice-scriptwriter/SKILL.md)
+* **Path:** [`.agents/skills/brand-voice-scriptwriter/SKILL.md`](.agents/skills/brand-voice-scriptwriter/SKILL.md)
 * **Role:** Human-cadence production scriptwriter and HITL gate manager.
 * **Key Operations:** Crafts complete, word-for-word spoken dialogue tailored to 5 Scenario Voice Personas, assigns beats to Archetypes `A1`–`A8`, details `State A -> Action -> State B` visual transformations, and governs script review status.
 
@@ -310,27 +310,27 @@ mindmap
 ### Category D: Phase 3 — Media Assembly, Audio & Visual Quality Skills
 
 #### 12. `media-assembly-orchestrator`
-* **Path:** [`.agents/skills/media-assembly-orchestrator/SKILL.md`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/media-assembly-orchestrator/SKILL.md)
+* **Path:** [`.agents/skills/media-assembly-orchestrator/SKILL.md`](.agents/skills/media-assembly-orchestrator/SKILL.md)
 * **Role:** Master timeline director and compositor coordinator.
 * **Key Operations:** Coordinates multitrack video timelines across dynamic layout switching (`60/40` split-screen, full A-roll, cutaways), Remotion kinetic subtitles, and multi-tier rendering engines.
 
 #### 13. `voiceover-synthesizer`
-* **Path:** [`.agents/skills/voiceover-synthesizer/SKILL.md`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/voiceover-synthesizer/SKILL.md)
+* **Path:** [`.agents/skills/voiceover-synthesizer/SKILL.md`](.agents/skills/voiceover-synthesizer/SKILL.md)
 * **Role:** Speech synthesis and loudness mastering.
 * **Key Operations:** Implements multi-tier failover (ElevenLabs $\to$ GCP TTS $\to$ local fallback) with broadcast-standard **EBU R128 (-14 LUFS / -1 dBFS True-Peak)** loudness normalization.
 
 #### 14. `studio-audio-cleanup`
-* **Path:** [`.agents/skills/studio-audio-cleanup/SKILL.md`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/studio-audio-cleanup/SKILL.md)
+* **Path:** [`.agents/skills/studio-audio-cleanup/SKILL.md`](.agents/skills/studio-audio-cleanup/SKILL.md)
 * **Role:** 5-stage neural vocal cleanup and studio mastering.
 * **Key Operations:** Powered by ClearerVoice-Studio (MossFormer2) and Spotify Pedalboard. Clamps lavalier P-pops (82–250 Hz), removes proximity mud (250–620 Hz), denoises room HVAC without destroying transient presence, and applies warm condenser air.
 
 #### 15. `visual-asset-matcher`
-* **Path:** [`.agents/skills/visual-asset-matcher/SKILL.md`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/visual-asset-matcher/SKILL.md)
+* **Path:** [`.agents/skills/visual-asset-matcher/SKILL.md`](.agents/skills/visual-asset-matcher/SKILL.md)
 * **Role:** Intelligent multi-source asset retriever.
 * **Key Operations:** Queries primary free REST APIs first (Unsplash, Pexels, Pixabay, SVGL, Iconify, PolyHaven, Freesound, Openverse, Nano Banana) and coordinates the Playwright Envato Downloader for `.aep`/`.mogrt` templates and universal fallback ($\ge 0.78$ multimodal match score).
 
 #### 16. `visual-audit-agent`
-* **Path:** [`.agents/skills/visual-audit-agent/SKILL.md`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/visual-audit-agent/SKILL.md)
+* **Path:** [`.agents/skills/visual-audit-agent/SKILL.md`](.agents/skills/visual-audit-agent/SKILL.md)
 * **Role:** Autonomous visual evidence QA inspector.
 * **Key Operations:** Evaluates rendered video frames for alpha transparency errors, subtitle-to-graphic spatial collisions, creator face presence, and audio compliance, compiling comprehensive audit logs.
 
@@ -339,12 +339,12 @@ mindmap
 ### Category E: Motion Graphics & Dynamic Studio Skills
 
 #### 17. `motion-studio`
-* **Path:** [`.agents/skills/motion-studio/SKILL.md`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/motion-studio/SKILL.md)
+* **Path:** [`.agents/skills/motion-studio/SKILL.md`](.agents/skills/motion-studio/SKILL.md)
 * **Role:** Elite motion-design directing framework across 6 production levels (showreels, kinetic lyric videos, short cinematic stories, telemetry HUD overlays, event dynamics, hardware simulation).
 * **Key Operations:** Deploys a 12-column Swiss asymmetric grid, 2.5D GSAP parallax rig, 4-layer ghost-stroke sandwich, and programmatic design verification (`design_audit.py`).
 
 #### 18. `motion-carousels`
-* **Path:** [`.agents/skills/motion-carousels/SKILL.md`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/motion-carousels/SKILL.md)
+* **Path:** [`.agents/skills/motion-carousels/SKILL.md`](.agents/skills/motion-carousels/SKILL.md)
 * **Role:** Programmatic motion carousel creator for Instagram, LinkedIn, and TikTok.
 * **Key Operations:** Renders seamless $1080\times1350$ looping video slides with 3D-shaded physical protagonists on shared stages, plain-English callouts, and separated slide-by-slide SFX and background music.
 
@@ -353,58 +353,58 @@ mindmap
 ### Category F: Visual Identity, Web & Frontend Design Skills
 
 #### 19. `brandkit`
-* **Path:** [`.agents/skills/brandkit/SKILL.md`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/brandkit/SKILL.md)
+* **Path:** [`.agents/skills/brandkit/SKILL.md`](.agents/skills/brandkit/SKILL.md)
 * **Role:** High-end brand identity and visual guidelines generator for logos, color systems, typography pairings, and identity decks.
 
 #### 20. `design-taste-frontend`
-* **Path:** [`.agents/skills/design-taste-frontend/SKILL.md`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/design-taste-frontend/SKILL.md)
+* **Path:** [`.agents/skills/design-taste-frontend/SKILL.md`](.agents/skills/design-taste-frontend/SKILL.md)
 * **Role:** Anti-slop frontend web engineering skill enforcing bespoke layouts, production design tokens, and audit-first redesigns.
 
 #### 21. `design-taste-frontend-v1`
-* **Path:** [`.agents/skills/design-taste-frontend-v1/SKILL.md`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/design-taste-frontend-v1/SKILL.md)
+* **Path:** [`.agents/skills/design-taste-frontend-v1/SKILL.md`](.agents/skills/design-taste-frontend-v1/SKILL.md)
 * **Role:** Preserved v1 baseline of the frontend taste skill for legacy compatibility.
 
 #### 22. `gpt-taste`
-* **Path:** [`.agents/skills/gpt-taste/SKILL.md`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/gpt-taste/SKILL.md)
+* **Path:** [`.agents/skills/gpt-taste/SKILL.md`](.agents/skills/gpt-taste/SKILL.md)
 * **Role:** Advanced GSAP motion and UX engineering enforcing Python-driven layout randomization, AIDA flow, and gapless bento grids.
 
 #### 23. `high-end-visual-design`
-* **Path:** [`.agents/skills/high-end-visual-design/SKILL.md`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/high-end-visual-design/SKILL.md)
+* **Path:** [`.agents/skills/high-end-visual-design/SKILL.md`](.agents/skills/high-end-visual-design/SKILL.md)
 * **Role:** Agency-grade design standards defining luxury typography, micro-spacing, and subtle elevations while blocking cheap AI defaults.
 
 #### 24. `industrial-brutalist-ui`
-* **Path:** [`.agents/skills/industrial-brutalist-ui/SKILL.md`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/industrial-brutalist-ui/SKILL.md)
+* **Path:** [`.agents/skills/industrial-brutalist-ui/SKILL.md`](.agents/skills/industrial-brutalist-ui/SKILL.md)
 * **Role:** Mechanical, Swiss typographic, and terminal interfaces featuring rigid grids, extreme scale contrasts, and utilitarian palettes.
 
 #### 25. `minimalist-ui`
-* **Path:** [`.agents/skills/minimalist-ui/SKILL.md`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/minimalist-ui/SKILL.md)
+* **Path:** [`.agents/skills/minimalist-ui/SKILL.md`](.agents/skills/minimalist-ui/SKILL.md)
 * **Role:** Clean editorial web interfaces featuring warm monochrome palettes, flat bento arrangements, and muted natural tones.
 
 #### 26. `stitch-design-taste`
-* **Path:** [`.agents/skills/stitch-design-taste/SKILL.md`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/stitch-design-taste/SKILL.md)
+* **Path:** [`.agents/skills/stitch-design-taste/SKILL.md`](.agents/skills/stitch-design-taste/SKILL.md)
 * **Role:** Semantic Design System skill for Google Stitch generating structured `DESIGN.md` token specifications.
 
 #### 27. `redesign-existing-projects`
-* **Path:** [`.agents/skills/redesign-existing-projects/SKILL.md`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/redesign-existing-projects/SKILL.md)
+* **Path:** [`.agents/skills/redesign-existing-projects/SKILL.md`](.agents/skills/redesign-existing-projects/SKILL.md)
 * **Role:** Upgrades existing web applications and websites to premium design standards without breaking existing codebase logic.
 
 #### 28. `image-to-code`
-* **Path:** [`.agents/skills/image-to-code/SKILL.md`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/image-to-code/SKILL.md)
+* **Path:** [`.agents/skills/image-to-code/SKILL.md`](.agents/skills/image-to-code/SKILL.md)
 * **Role:** Visual translation engine converting high-resolution reference images and design comps into clean, semantic frontend code.
 
 #### 29. `imagegen-frontend-web`
-* **Path:** [`.agents/skills/imagegen-frontend-web/SKILL.md`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/imagegen-frontend-web/SKILL.md)
+* **Path:** [`.agents/skills/imagegen-frontend-web/SKILL.md`](.agents/skills/imagegen-frontend-web/SKILL.md)
 * **Role:** Generates section-by-section horizontal design reference images for web landing pages and marketing campaigns.
 
 #### 30. `imagegen-frontend-mobile`
-* **Path:** [`.agents/skills/imagegen-frontend-mobile/SKILL.md`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/imagegen-frontend-mobile/SKILL.md)
+* **Path:** [`.agents/skills/imagegen-frontend-mobile/SKILL.md`](.agents/skills/imagegen-frontend-mobile/SKILL.md)
 * **Role:** Generates premium mobile app screen concepts and UI flows framed inside subtle modern device mockups.
 
 ---
 
 ## 7. MCP Tool Server & Programmatic API
 
-The Content Pipeline exposes its core Python engines through an MCP (Model Context Protocol) server implemented in [`src/mcp_server.py`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/src/mcp_server.py).
+The Content Pipeline exposes its core Python engines through an MCP (Model Context Protocol) server implemented in [`src/mcp_server.py`](src/mcp_server.py).
 
 ### Registered MCP Tools Overview
 
@@ -442,7 +442,7 @@ The Content Pipeline exposes its core Python engines through an MCP (Model Conte
 ## 8. Codebase Organization & Key File Directory
 
 ```
-c:\Users\mike1\Documents\Antigravity\Skills\Content pipeline\
+
 ├── .agents\
 │   ├── rules\
 │   │   └── AGENTS.md                  # Project rules, anti-slop mandate & HITL policies

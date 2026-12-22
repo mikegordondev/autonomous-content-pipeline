@@ -913,7 +913,7 @@ Every shot renders at exact vertical `3:4` (`1080x1440`, `30fps`) and pairs agai
 
 ```powershell
 New-Item -ItemType Directory -Force "data\\campaigns\\google_dev_debut_2026\\outputs\\prelaunch_teaser_2026_11_27\\02_execution_plan\\cook\\compare\\r01" | Out-Null
-node "C:\\Users\\mike1\\.gemini\\config\\skills\\cook\\scripts\\side-by-side.mjs" `
+node "tools/cook/side-by-side.mjs" `
   --out "data\\campaigns\\google_dev_debut_2026\\outputs\\prelaunch_teaser_2026_11_27\\02_execution_plan\\cook\\compare\\r01\\all_3x4.jpg" `
   --height 640 --aspect 3:4 `
   "data\\campaigns\\google_dev_debut_2026\\outputs\\prelaunch_teaser_2026_11_27\\02_execution_plan\\cook\\refs\\R01.png" "data\\campaigns\\google_dev_debut_2026\\outputs\\prelaunch_teaser_2026_11_27\\02_execution_plan\\cook\\stills\\r01\\S01.png" `

@@ -56,7 +56,7 @@ DIR_05_EC = DIR_05 / "effectcraft"
 DIR_05_DYN = DIR_05 / "dynamic_site_plates"
 
 EFFECTCRAFT_CLI = Path(
-    r"C:\Users\mike1\Documents\Antigravity\effects craft\app\effectcraft-0.21.0-windows-x64-portable\effectcraft-cli.exe"
+    os.path.expandvars(r"%USERPROFILE%\Documents\Antigravity\effects craft\app\effectcraft-0.21.0-windows-x64-portable\effectcraft-cli.exe")
 )
 FFMPEG_BIN = shutil.which("ffmpeg") or "ffmpeg"
 FFPROBE_BIN = shutil.which("ffprobe") or "ffprobe"

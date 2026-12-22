@@ -63,12 +63,12 @@ def test_lower_third_hud_html_generation():
     bridge = MotionBridge()
     html = bridge.generate_lower_third_hud_html(
         speaker_name="Nathaniel",
-        role_title="Founder, Lenscape",
+        role_title="Principal Systems Architect",
         location_stamp="Georgetown, Guyana",
         accent_color="#00E5FF"
     )
     assert "Nathaniel" in html
-    assert "Founder, Lenscape" in html
+    assert "Principal Systems Architect" in html
     assert "LOC: GEORGETOWN, GUYANA" in html
     assert "#00E5FF" in html
     assert "hud-bracket" in html
@@ -112,7 +112,7 @@ def test_build_lower_third_overlay_end_to_end(temp_motion_dir):
     bridge = MotionBridge(output_root=str(temp_motion_dir))
 
     res = bridge.build_lower_third_overlay(
-        project_name="Beacon_Vlog_Speaker",
+        project_name="Apex_Vlog_Speaker",
         speaker_name="Dr. Marcus Bell",
         role_title="Chief Medical Officer",
         location_stamp="Port of Spain",

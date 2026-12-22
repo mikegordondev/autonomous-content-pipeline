@@ -15,7 +15,7 @@ export const PrintHeader: React.FC = () => {
         <SpringCard delay={0} tiltX={2} tiltY={0} borderColor={Theme.colors.borderAmber} style={{ padding: "24px 32px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <div style={{ transform: `scale(${scale})`, background: Theme.colors.amber, padding: "8px 16px", borderRadius: 8, fontSize: 20, fontWeight: 800, color: "#000" }}>
-              LENSCAPE EVENT TECH
+              SIGNAL EVENT TECH
             </div>
             <div style={{ color: Theme.colors.textMuted, fontSize: 18, fontWeight: 600, letterSpacing: "0.05em" }}>
               SYS_ID // INSTA-PRINT-01

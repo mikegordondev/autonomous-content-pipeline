@@ -3,7 +3,7 @@ Dedicated Audio Producer Agent (`AudioProducerAgent`).
 
 Enforces a strict **"Generate-First -> Acoustic QA -> Source-Fallback"** policy:
   1. **BGM Tracks:** Generates original BPM- & mood-locked music via local **ACE-Step 1.5**
-     inference (`C:\\Users\\mike1\\motion-studio-tools\\ACE-Step-1.5`), validates with
+     inference (`~/motion-studio-tools/ACE-Step-1.5`), validates with
      deterministic Acoustic QA (RMS, headroom, no clipping, sustain continuity), optionally
      separates stems with `HTDemucs`, and only falls back to authenticated external BGM
      sources if local generation fails QA.

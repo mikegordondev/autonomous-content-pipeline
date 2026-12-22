@@ -112,7 +112,7 @@ export const BeaconReviewSticker: React.FC = () => {
                 letterSpacing: "0.08em",
               }}
             >
-              BEACON 5K NIGHT RUN
+              APEX 5K NIGHT RUN
             </span>
           </div>
 

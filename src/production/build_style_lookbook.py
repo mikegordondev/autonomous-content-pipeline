@@ -656,11 +656,11 @@ startCanvasPreviews();
     lookbook_html_path = DOCS_DIR / "style_reference_lookbook.html"
     lookbook_html_path.write_text(html_content, encoding="utf-8")
 
-    md_content = f"""# PULSE MEDIA — Motion & Style Reference Catalog
+    md_content = f"""# CIRRUS CLOUD LAB — Motion & Style Reference Catalog
 
-Interactive HTML Lookbook: [`docs/style_reference_lookbook.html`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/docs/style_reference_lookbook.html)
-Reusable Z-Space & 3D Hero Library: [`.agents/skills/motion-carousels/shared/z-space-kit.js`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/skills/motion-carousels/shared/z-space-kit.js)
-Project-Local Envato Elements Folder: [`data/assets/envato_elements/`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/data/assets/envato_elements/README.md)
+Interactive HTML Lookbook: [`docs/style_reference_lookbook.html`](docs/style_reference_lookbook.html)
+Reusable Z-Space & 3D Hero Library: [`.agents/skills/motion-carousels/shared/z-space-kit.js`](.agents/skills/motion-carousels/shared/z-space-kit.js)
+Project-Local Envato Elements Folder: [`data/assets/envato_elements/`](data/assets/envato_elements/README.md)
 
 ---
 
@@ -676,7 +676,7 @@ Project-Local Envato Elements Folder: [`data/assets/envato_elements/`](file:///c
 
 ## 2. Live Envato Motion Graphics Video Template References (`{ sum(len(v.get('items', [])) for v in refs.values()) }` Templates Cached)
 
-All video template previews below were queried live via the Envato Discovery API (`site=videohive.net`) and are embedded as interactive `<video>` players inside [`docs/style_reference_lookbook.html`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/docs/style_reference_lookbook.html) with 1-click **Envato Elements** deep-links:
+All video template previews below were queried live via the Envato Discovery API (`site=videohive.net`) and are embedded as interactive `<video>` players inside [`docs/style_reference_lookbook.html`](docs/style_reference_lookbook.html) with 1-click **Envato Elements** deep-links:
 
 {chr(10).join(md_template_sections)}
 """

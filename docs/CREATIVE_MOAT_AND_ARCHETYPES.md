@@ -6,7 +6,7 @@
 
 ## 1. The Hard Anti-Slop Ban List (Zero-Tolerance Constraints)
 
-The following visual and textual patterns are **permanently banned** across all scripts, HTML/Canvas2D/SVG scenes, After Effects injections, and final video renders. The automated [`VisualSlopLinter`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/src/audit/visual_slop_linter.py) will automatically fail any build that contains even one violation.
+The following visual and textual patterns are **permanently banned** across all scripts, HTML/Canvas2D/SVG scenes, After Effects injections, and final video renders. The automated [`VisualSlopLinter`](../src/audit/visual_slop_linter.py) will automatically fail any build that contains even one violation.
 
 ### A. Banned Text & Telemetry Patterns (Never Render on Screen)
 1. **Double-Slash Telemetry Headers:** Never render strings matching `CATEGORY // SUBTITLE`, `BEAT 01 // ...`, `METRIC // ...`, `PHASE // ...`, or any uppercase `//` delimiter label.

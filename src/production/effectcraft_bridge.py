@@ -31,7 +31,7 @@ class EffectCraftBridge:
     """
 
     DEFAULT_PORTABLE_CLI_PATHS = [
-        r"C:\Users\mike1\Documents\Antigravity\effects craft\app\effectcraft-0.21.0-windows-x64-portable\effectcraft-cli.exe",
+        os.path.expandvars(r"%USERPROFILE%\Documents\Antigravity\effects craft\app\effectcraft-0.21.0-windows-x64-portable\effectcraft-cli.exe"),
     ]
 
     def __init__(self, workspace_root: str = ".", use_gpu: bool = True):

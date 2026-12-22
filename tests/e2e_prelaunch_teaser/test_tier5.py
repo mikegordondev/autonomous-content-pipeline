@@ -492,6 +492,7 @@ def test_t5_wb_a11_scene_anti_slop_catches_file_and_https_uri_template_refs(
 
 
 def test_t5_wb_a12_m1_m2_m3_validators_readonly_execution_and_bytecode_env_hygiene(
+    e2e_env: E2EEnvironment,
     clone_baseline: Callable[[list[str] | None], Path],
 ) -> None:
     py_files = sorted(TEASER_SCRIPTS_ROOT.rglob("*.py"))
@@ -508,23 +509,24 @@ def test_t5_wb_a12_m1_m2_m3_validators_readonly_execution_and_bytecode_env_hygie
         assert "write_report" in sig.parameters
         assert sig.parameters["write_report"].default is False
 
-    locked_targets = [
-        CANONICAL_OUT_ROOT / "02_execution_plan" / "m1_validation_report.json",
-        CANONICAL_OUT_ROOT / "04_audio" / "m2_validation_report.json",
-        CANONICAL_OUT_ROOT / "06_final_cut_and_qa" / "qa_reports" / "m3_validation_report.json",
-        CANONICAL_OUT_ROOT / "06_final_cut_and_qa" / "cirrus_cloud_lab_prelaunch_teaser_3x4.mp4",
-    ]
-    before = {
-        str(p): (p.stat().st_mtime_ns, hashlib.sha256(p.read_bytes()).hexdigest())
-        for p in locked_targets
-    }
-    rc_m1 = m1_val.main([])
-    assert rc_m1 == 0
-    after = {
-        str(p): (p.stat().st_mtime_ns, hashlib.sha256(p.read_bytes()).hexdigest())
-        for p in locked_targets
-    }
-    assert before == after
+    if not e2e_env.is_self_test and CANONICAL_OUT_ROOT.exists():
+        locked_targets = [
+            CANONICAL_OUT_ROOT / "02_execution_plan" / "m1_validation_report.json",
+            CANONICAL_OUT_ROOT / "04_audio" / "m2_validation_report.json",
+            CANONICAL_OUT_ROOT / "06_final_cut_and_qa" / "qa_reports" / "m3_validation_report.json",
+            CANONICAL_OUT_ROOT / "06_final_cut_and_qa" / "cirrus_cloud_lab_prelaunch_teaser_3x4.mp4",
+        ]
+        before = {
+            str(p): (p.stat().st_mtime_ns, hashlib.sha256(p.read_bytes()).hexdigest())
+            for p in locked_targets
+        }
+        rc_m1 = m1_val.main([])
+        assert rc_m1 == 0
+        after = {
+            str(p): (p.stat().st_mtime_ns, hashlib.sha256(p.read_bytes()).hexdigest())
+            for p in locked_targets
+        }
+        assert before == after
 
     # WB-A11: Corrupt JSON manifest inside out_root is explicitly flagged by run_scoped_r5_audit
     sandbox = clone_baseline(["00_envato_session_and_lookbook", "06_final_cut_and_qa"])
@@ -785,13 +787,16 @@ def test_wb_b04_validate_m4_suite_g4_write_report_false_is_100pct_non_mutating_d
         srv.stop()
 
 
-def test_wb_b05_validate_m4_cli_no_write_report_and_m1_m3_locks_immutability() -> None:
+def test_wb_b05_validate_m4_cli_no_write_report_and_m1_m3_locks_immutability(
+    e2e_env: E2EEnvironment,
+) -> None:
     parser = m4_val.build_arg_parser()
     parsed_ro = parser.parse_args(["--no-write-report"])
     assert parsed_ro.no_write_report is True
 
-    lock_errors = m4_val.verify_all_33_sha256_locks("tier5_immutability_check")
-    assert lock_errors == []
+    if not e2e_env.is_self_test and CANONICAL_OUT_ROOT.exists():
+        lock_errors = m4_val.verify_all_33_sha256_locks("tier5_immutability_check")
+        assert lock_errors == []
 
     dummy_key = "dummy_m4_secret_key+slash/9911"
     enc_key = urllib.parse.quote(dummy_key, safe="")

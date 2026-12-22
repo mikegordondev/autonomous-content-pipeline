@@ -59,36 +59,36 @@ flowchart TD
 ---
 
 ### Phase 1: Quantitative Intelligence & Social Listening
-- **Quota-Preserving Ingestion ([`src/ingestion/`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/src/ingestion/youtube_api.py)):** Bypasses high-quota searches (`search.list`, 100 quota units) by querying channel upload playlists (`playlistItems.list`, 1 quota unit) and zero-quota transcripts via `youtube-transcript-api`.
-- **Deterministic Math ([`src/analytics/engine.py`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/src/analytics/engine.py)):** Calculations are never delegated to LLM arithmetic:
+- **Quota-Preserving Ingestion ([`src/ingestion/`](src/ingestion/youtube_api.py)):** Bypasses high-quota searches (`search.list`, 100 quota units) by querying channel upload playlists (`playlistItems.list`, 1 quota unit) and zero-quota transcripts via `youtube-transcript-api`.
+- **Deterministic Math ([`src/analytics/engine.py`](src/analytics/engine.py)):** Calculations are never delegated to LLM arithmetic:
   $$\text{Outlier Score} = \frac{V_{\text{video}}}{V_{\text{avg\_last\_10\_videos}}}$$
   $$\text{LTV} = \left(\frac{\text{Likes}}{\text{Views}}\right) \times 100\%, \quad \text{CTV} = \left(\frac{\text{Comments}}{\text{Views}}\right) \times 100\%$$
   $$\text{Velocity Acceleration} = \frac{\Delta V_{7\text{d}}}{\Delta t}$$
-- **Comment Friction Mining ([`src/strategy/qualitative_strategist.py`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/src/strategy/qualitative_strategist.py)):** Clusters audience objections, confusions, and high-upvote questions to derive validated content opportunities rather than guessing topics.
+- **Comment Friction Mining ([`src/strategy/qualitative_strategist.py`](src/strategy/qualitative_strategist.py)):** Clusters audience objections, confusions, and high-upvote questions to derive validated content opportunities rather than guessing topics.
 
 ---
 
 ### Phase 2: Strategy, Skeletal Scripting & Quality Gate #1
-- **Triple-Hook Matrix ([`src/strategy/triple_hook_matrix.py`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/src/strategy/triple_hook_matrix.py)):** Enforces synchronous delivery across all three sensory channels within seconds 0.0 to 3.5:
+- **Triple-Hook Matrix ([`src/strategy/triple_hook_matrix.py`](src/strategy/triple_hook_matrix.py)):** Enforces synchronous delivery across all three sensory channels within seconds 0.0 to 3.5:
   1. *Verbal Hook:* Spoken punchline or contrarian statement.
   2. *Written Hook:* Authoritative typographic HUD on screen (contrasting with verbal phrasing).
   3. *Visual Hook:* Prop, dynamic camera framing, or shocking split-screen comparison.
-- **Skeletal Scripting & Director Filming Cues ([`src/scripting/skeletal_script_builder.py`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/src/scripting/skeletal_script_builder.py)):** Outputs exact layout state changes (`A_ROLL_WIDE`, `A_ROLL_PUNCH`, `SPLIT_SCREEN`, `PIP_EXPLAINER`, `FULL_BROLL_CUTAWAY`) timed to the 2.5s–3.5s pattern interrupt rule.
+- **Skeletal Scripting & Director Filming Cues ([`src/scripting/skeletal_script_builder.py`](src/scripting/skeletal_script_builder.py)):** Outputs exact layout state changes (`A_ROLL_WIDE`, `A_ROLL_PUNCH`, `SPLIT_SCREEN`, `PIP_EXPLAINER`, `FULL_BROLL_CUTAWAY`) timed to the 2.5s–3.5s pattern interrupt rule.
 - **HITL Checkpoint #1:** Client or creative director reviews the script in Google Docs or Markdown before camera roll, saving filming hours.
 
 ---
 
 ### Phase 3: Autonomous Post-Production & Tactile Video Assembly
-- **AI "Paper Edit" Selector ([`src/production/paper_edit_selector.py`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/src/production/paper_edit_selector.py)):**
+- **AI "Paper Edit" Selector ([`src/production/paper_edit_selector.py`](src/production/paper_edit_selector.py)):**
   - Strips slates, false starts, count-downs (`"3, 2, 1"`, `"testing"`), and throat clearing.
   - Scores multi-take recordings ($Q_{\text{take}} \in [0, 100]$) based on optimal delivery pacing (135–180 WPM), confidence, and hesitation penalties (pauses $>0.65\text{s}$).
   - Snaps in-points with acoustic anticipation ($-90\text{ms}$) and out-points to the final spoken syllable ($+30\text{ms}$).
-- **Dialect-Aware Whisper Post-Processor ([`src/production/dialect_whisper_processor.py`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/src/production/dialect_whisper_processor.py)):**
+- **Dialect-Aware Whisper Post-Processor ([`src/production/dialect_whisper_processor.py`](src/production/dialect_whisper_processor.py)):**
   - Contextual vernacular lexicon resolving regional slang, contractions, and utility brand mishearings (`"Bellini Caribbean"` $\to$ `"bill in d' Caribbean"`).
   - Three-tier user override engine allowing creators to supply bespoke interpretations for cultural idioms (e.g. *"Crappaud smoke yuh pipe"* $\to$ *"you'll find yourself in serious trouble"*).
   - Proportional acoustic time slicing: when replacing $N$ spoken words with $M$ translation words, timestamps interpolate evenly across $[t_{\text{in}}, t_{\text{out}}]$, keeping kinetic subtitles perfectly synchronized.
-- **Unified Motion Graphics Bridge ([`src/production/motion_graphics_bridge.py`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/src/production/motion_graphics_bridge.py)):**
-  - Strict anti-slop enforcement from [`AGENTS.md`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/.agents/rules/AGENTS.md): bans generic 12px rounded cards, AI-purple gradients, and continuous progress bars.
+- **Unified Motion Graphics Bridge ([`src/production/motion_graphics_bridge.py`](src/production/motion_graphics_bridge.py)):**
+  - Strict anti-slop enforcement from [`AGENTS.md`](.agents/rules/AGENTS.md): bans generic 12px rounded cards, AI-purple gradients, and continuous progress bars.
   - Generates Remotion/HTML5 transparent overlays across three core archetypes:
     1. *Investigative Telemetry:* Double-bezel carbon obsidian chassis, registration marks (`+`), tabular numbers, and aviation amber/hazard vermillion accents.
     2. *Living Schematic Blueprint:* Animated SVG energy conduits with pulsating stroke offsets.
@@ -98,14 +98,14 @@ flowchart TD
   - Tactile mechanical pops on graphic entrances (`sfx_pop.wav`).
   - 40–60 Hz sub-bass impacts on major revelations.
   - Background music frequency-sculpted (1 kHz vocal scoop) and sidechain-ducked by $-18\text{dB}$ to $-22\text{dB}$ during speech, culminating in an abrupt snap to black on the final syllable with a $3.5\text{s}$ stereo reverb tail.
-- **HITL Checkpoint #2: Pre-Render Storyboard Gate ([`src/production/pre_render_checkpoint.py`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/src/production/pre_render_checkpoint.py)):**
+- **HITL Checkpoint #2: Pre-Render Storyboard Gate ([`src/production/pre_render_checkpoint.py`](src/production/pre_render_checkpoint.py)):**
   - Generates an interactive HTML gallery (`storyboard.html`) and contact sheet (`contact_sheet.jpg`).
   - Gated rendering engine: `PreRenderCheckpointManager.verify_can_render()` blocks full-render exports until approved by human operator.
 
 ---
 
 ### Phase 4: Distribution, Tracking & Performance Feedback
-- **Workspace Synchronization ([`src/integrations/google_sheets.py`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/src/integrations/google_sheets.py)):** Automatically pushes final video metadata, hook frameworks, script links, and production logs into the Google Sheets Content Tracker.
+- **Workspace Synchronization ([`src/integrations/google_sheets.py`](src/integrations/google_sheets.py)):** Automatically pushes final video metadata, hook frameworks, script links, and production logs into the Google Sheets Content Tracker.
 - **Offline Graceful Degradation (Rule 4):** Operates reliably offline, caching tabular data in `./data/output/sheets/` and briefs in `./data/output/briefs/` if cloud credentials are not provisioned.
 
 ---
@@ -183,7 +183,7 @@ By using this Content OS as an autonomous operational backend, a lean agency (1�
 * **The Problem:** Brands waste thousands of dollars running untested ad creative on Meta and TikTok, resulting in high Customer Acquisition Costs (CAC) and creative fatigue.
 * **The OS Solution:**
   1. *Organic Validation Phase:* Deploy 10–14 video assets produced through the pipeline into organic channels.
-  2. *Algorithmic Outlier Identification:* Ingest 7-day velocity acceleration ($\Delta V / \Delta t$), LTV, and CTV via [`src/analytics/engine.py`](file:///c:/Users/mike1/Documents/Antigravity/Skills/Content%20pipeline/src/analytics/engine.py). Any asset achieving an Outlier Score $\ge 2.5$ is flagged as a "Market Winner."
+  2. *Algorithmic Outlier Identification:* Ingest 7-day velocity acceleration ($\Delta V / \Delta t$), LTV, and CTV via [`src/analytics/engine.py`](src/analytics/engine.py). Any asset achieving an Outlier Score $\ge 2.5$ is flagged as a "Market Winner."
   3. *Hook-Variant Matrix Multiplication:* The OS takes the winning body content and renders 4 alternative hook variations (Negative Framing, Curiosity Gap, Bold Claim, Visual Shock) using the Triple-Hook Matrix.
   4. *Paid Ad Scaling:* Deploy the validated winner and its hook variants directly as Meta Dark Posts or TikTok Spark Ads.
 * **Client Value Proposition:** *"We guarantee you will never spend a dollar on paid ads that hasn't already been battle-tested and proven to convert organically."*

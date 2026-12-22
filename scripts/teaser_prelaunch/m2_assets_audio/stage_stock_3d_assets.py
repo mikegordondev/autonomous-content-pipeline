@@ -45,7 +45,7 @@ DIR_PBR = DIR_STOCK_3D / "textures_pbr"
 DIR_ICONS = DIR_STOCK_3D / "tech_icons"
 
 EFFECTCRAFT_CLI = Path(
-    r"C:\Users\mike1\Documents\Antigravity\effects craft\app\effectcraft-0.21.0-windows-x64-portable\effectcraft-cli.exe"
+    os.path.expandvars(r"%USERPROFILE%\Documents\Antigravity\effects craft\app\effectcraft-0.21.0-windows-x64-portable\effectcraft-cli.exe")
 )
 
 POLYHAVEN_MODELS: Tuple[Tuple[str, str], ...] = (

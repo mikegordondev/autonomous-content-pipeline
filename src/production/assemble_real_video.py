@@ -18,7 +18,7 @@ import subprocess
 from pathlib import Path
 
 # Paths
-WORKSPACE = Path("c:/Users/mike1/Documents/Antigravity/Skills/Content pipeline")
+WORKSPACE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(WORKSPACE))
 
 RAW_DIR = WORKSPACE / "data/input/raw_footage/the_400_dollar_ac_trap"

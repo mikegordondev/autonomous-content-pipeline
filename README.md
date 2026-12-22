@@ -5,6 +5,9 @@
 [![Google Cloud](https://img.shields.io/badge/Cloud-Google_Workspace_&_TTS-4285F4?style=flat-square&logo=google-cloud)](https://cloud.google.com)
 [![Audio](https://img.shields.io/badge/Audio-EBU_R128_-14_LUFS-FF6F00?style=flat-square)](https://en.wikipedia.org/wiki/EBU_R_128)
 [![License](https://img.shields.io/badge/License-MIT-blue.style=flat-square)](LICENSE)
+[![CI Pipeline](https://github.com/mikegordondev/autonomous-content-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/mikegordondev/autonomous-content-pipeline/actions/workflows/ci.yml)
+
+> **Repository Provenance:** *Sanitized reference architecture extracted from a commercial client/internal production deployment. Proprietary credentials, client domain identifiers, tenant records, and pre-sanitization commit history were scrubbed prior to open-source publication.*
 
 An end-to-end, autonomous multi-agent content intelligence, scripting, and media synthesis pipeline designed for high-velocity social video production.
 
@@ -96,7 +99,7 @@ autonomous-content-pipeline/
 #### 1. Setup Environment
 ```bash
 # Clone the repository
-git clone https://github.com/mike190995/autonomous-content-pipeline.git
+git clone https://github.com/mikegordondev/autonomous-content-pipeline.git
 cd autonomous-content-pipeline
 
 # Create virtual environment

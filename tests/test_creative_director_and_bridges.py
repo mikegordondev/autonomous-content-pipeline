@@ -59,7 +59,7 @@ def test_beat_level_three_tier_routing():
         {"in_sec": 7.0, "out_sec": 12.0, "dialogue": "Chart showing 68% peak solar kW savings metric", "layout": "PIP_EXPLAINER"},
         {"in_sec": 12.0, "out_sec": 16.0, "dialogue": "Subscribe and hit the bell notification alert for part two", "layout": "A_ROLL_WIDE"},
     ]
-    plan = director.plan_beat_execution(beats, paradigm_id="P7_ISOMETRIC_3D_SCHEMATIC", channel_name="@SenmizuEnergy")
+    plan = director.plan_beat_execution(beats, paradigm_id="P7_ISOMETRIC_3D_SCHEMATIC", channel_name="@CirrusEnergy")
     assert plan["total_beats"] == 4
     assert plan["tier_breakdown"]["TIER_1_AE_TEMPLATE"] == 2
     assert plan["tier_breakdown"]["TIER_2_SPEED_RAMP_MASK"] == 1
@@ -102,13 +102,13 @@ def test_ae_template_bridge_mogrt_unpack_and_jsx_generation(tmp_path: Path):
     render_manifest = bridge.render_customized_template(
         aep_or_mogrt_path=tmp_path / "Social_Bell_Pack.mogrt",
         comp_name="Bell_Notification_01",
-        text_replacements={"Channel Name": "@Senmizu"},
+        text_replacements={"Channel Name": "@CirrusCloudLab"},
         image_replacements={"Logo_Placeholder": str(tmp_path / "logo.png")},
         output_path=out_mov,
         execute_render=False,
     )
     jsx_code = Path(render_manifest["generated_jsx"]).read_text(encoding="utf-8")
-    assert "@Senmizu" in jsx_code
+    assert "@CirrusCloudLab" in jsx_code
     assert "replace(" in jsx_code
     assert "proj.save(" in jsx_code
 
@@ -136,7 +136,7 @@ def test_envato_playwright_downloader_and_universal_router(tmp_path: Path):
 
     # Test MultiSourceAssetRouter Suite 1 (Vector Logo -> Transparent PNG)
     router = MultiSourceAssetRouter(cache_root=tmp_path / "api_cache", envato_downloader=downloader)
-    logo_res = router.fetch_vector_logo_or_icon("Senmizu Studio", size=256)
+    logo_res = router.fetch_vector_logo_or_icon("Cirrus Studio", size=256)
     png_path = Path(logo_res["png_path"])
     assert png_path.is_file()
     with Image.open(png_path) as im:
@@ -186,8 +186,8 @@ def test_speed_ramp_and_storyboard_ae_slot_gate(tmp_path: Path):
                 "timecode": "0.0s - 4.0s",
                 "envato_category": "notifications",
                 "target_comp": "Bell_Notification_01",
-                "text_overrides": {"Title_Text": "@Senmizu"},
-                "image_overrides": {"Logo_Placeholder": "senmizu_logo.png"},
+                "text_overrides": {"Title_Text": "@CirrusCloudLab"},
+                "image_overrides": {"Logo_Placeholder": "cirrus_logo.png"},
                 "color_overrides": {"Primary_Accent": "#F59E0B"},
             }
         ],
@@ -244,7 +244,7 @@ def test_ae_jsx_es3_serializer_and_color_replacements(tmp_path: Path):
         source_aep_path=tmp_path / "dummy.aep",
         injected_aep_path=tmp_path / "dummy_mod.aep",
         comp_name="Main_Notification",
-        text_replacements={"Channel_Title": "@Senmizu"},
+        text_replacements={"Channel_Title": "@CirrusCloudLab"},
         image_replacements={"Avatar_Icon": str(tmp_path / "avatar.png")},
         footage_replacements={"Shot_A": str(tmp_path / "clip_a.mp4")},
         color_replacements={"Brand_Accent": "#FF3B30"},

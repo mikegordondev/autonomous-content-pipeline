@@ -94,7 +94,7 @@ def sha256_file(path: Path) -> str:
 def get_clean_adc_token() -> str:
     gcloud_bin = (
         shutil.which("gcloud.cmd")
-        or r"C:\Users\mike1\AppData\Local\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd"
+        or os.path.expandvars(r"%LOCALAPPDATA%\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd")
     )
     clean_env = dict(os.environ)
     clean_env.pop("GOOGLE_APPLICATION_CREDENTIALS", None)
